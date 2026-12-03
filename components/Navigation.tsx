@@ -18,6 +18,13 @@ export const Navigation = () => {
       <div className="flex gap-10">
         <NavItem href="/">About</NavItem>
         {/* <NavItem href="/articles">Articles</NavItem> */}
+        <a
+          href="https://www.linkedin.com/in/christian-lebeck/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn ↗
+        </a>
       </div>
     </Bounded>
   );
