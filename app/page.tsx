@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { LinkedInLink } from "@/components/LinkedInLink";
-import { profile, type Work } from "@/content/profile";
+import { profile, type Case } from "@/content/profile";
 
 export default function Home() {
   const personJsonLd = {
@@ -11,6 +11,8 @@ export default function Home() {
     url: profile.siteUrl,
     image: profile.siteUrl + profile.photo.src,
     jobTitle: profile.headline,
+    description: profile.description,
+    alumniOf: "Technical University of Denmark",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Copenhagen",
@@ -34,15 +36,18 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Hero: who I am, in one look. */}
+        {/* Hero: confirm who I am, and what I'm called in for. */}
         <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 pt-6 pb-16 sm:px-6 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-16 md:pt-12 md:pb-24">
           <div>
             <p className="text-sm font-medium tracking-wide text-slate-500 uppercase">
               {profile.headline} · {profile.location}
             </p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-slate-900 sm:text-5xl">
-              {profile.tagline}
+            <h1 className="mt-4 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+              {profile.name}
             </h1>
+            <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-slate-900 sm:text-6xl">
+              {profile.promise}
+            </p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
               {profile.intro}
             </p>
@@ -63,91 +68,69 @@ export default function Home() {
           />
         </section>
 
-        {/* Selected work */}
+        {/* Proof: the same pattern, four times. */}
         <section aria-labelledby="work" className="bg-slate-50 py-16 md:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <h2
               id="work"
-              className="text-2xl font-semibold tracking-tight text-slate-900"
+              className="text-2xl font-semibold tracking-tight text-balance text-slate-900 sm:text-3xl"
             >
-              Selected work
+              What I walked into, and what I left behind
             </h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {profile.work.map((work) => (
-                <WorkCard key={work.client + work.title} work={work} />
+              {profile.cases.map((item) => (
+                <CaseCard key={item.client + item.title} item={item} />
               ))}
             </div>
           </div>
         </section>
 
-        {/* How I got here: the story, the lesson, then the timeline */}
+        {/* Where the pattern comes from */}
         <section
           aria-labelledby="story"
           className="mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-24"
         >
-          <h2
-            id="story"
-            className="text-2xl font-semibold tracking-tight text-slate-900"
-          >
-            How I got here
-          </h2>
-          <div className="mt-6 grid gap-10 md:grid-cols-[1fr_20rem] md:gap-16">
-            <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-pretty">
-              {profile.story.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <figure className="self-start border-l-2 border-slate-900 pl-5">
-              <blockquote className="text-xl font-medium tracking-tight text-balance text-slate-900">
-                &ldquo;{profile.story.lesson}&rdquo;
-              </blockquote>
-              <figcaption className="mt-3 text-sm text-slate-500">
-                {profile.story.lessonSource}
-              </figcaption>
-            </figure>
-          </div>
-
-          <h3 className="mt-14 text-sm font-medium tracking-wide text-slate-500 uppercase">
-            Experience
-          </h3>
-          <ol className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
-            {profile.experience.map((role) => (
-              <li
-                key={role.company + role.period}
-                className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6"
+          <div className="grid gap-12 md:grid-cols-[1fr_19rem] md:gap-16">
+            <div>
+              <h2
+                id="story"
+                className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
               >
-                <span className="text-sm text-slate-500 tabular-nums">
-                  {role.period}
-                </span>
-                <div>
-                  <p className="font-medium text-slate-900">
-                    {role.title}, {role.company}
-                  </p>
-                  {role.summary && <p className="mt-1">{role.summary}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <h3 className="mt-12 text-sm font-medium tracking-wide text-slate-500 uppercase">
-            Education
-          </h3>
-          <ul className="mt-3 space-y-1">
-            {profile.education.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+                Where it comes from
+              </h2>
+              <div className="mt-6 max-w-2xl space-y-5 text-xl leading-relaxed text-pretty text-slate-800">
+                {profile.story.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+            <aside className="self-end border-t border-slate-200 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+              <h3 className="text-sm font-medium tracking-wide text-slate-500 uppercase">
+                The short version
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-slate-700">
+                {profile.background.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm">
+                <LinkedInLink placement="background">
+                  Full history on LinkedIn ↗
+                </LinkedInLink>
+              </p>
+            </aside>
+          </div>
         </section>
 
         {/* Closing call to action */}
         <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 md:pb-28">
           <div className="rounded-3xl bg-slate-900 px-6 py-12 text-center text-slate-300 sm:px-12">
             <h2 className="text-2xl font-semibold tracking-tight text-balance text-white sm:text-3xl">
-              Working on something similar?
+              Got something nobody owns?
             </h2>
             <p className="mx-auto mt-3 max-w-md">
-              The best way to reach me is on LinkedIn. Send me a message and
-              tell me what you&apos;re building.
+              Tell me about it on LinkedIn. That&apos;s the best way to reach
+              me.
             </p>
             <div className="mt-8">
               <LinkedInLink placement="closing" variant="inverted">
@@ -168,30 +151,33 @@ export default function Home() {
   );
 }
 
-function WorkCard({ work }: { work: Work }) {
+function CaseCard({ item }: { item: Case }) {
   return (
     <article className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
       <p className="text-sm text-slate-500">
-        {work.client} · {work.period}
+        {item.client} · {item.period}
       </p>
       <h3 className="mt-1 text-lg font-semibold text-slate-900">
-        {work.title}
+        {item.title}
       </h3>
-      <p className="mt-1 text-sm font-medium text-slate-600">{work.role}</p>
-      <p className="mt-3 leading-relaxed">{work.summary}</p>
-      <ul
-        className="mt-auto flex flex-wrap gap-2 pt-5"
-        aria-label="Focus areas"
-      >
-        {work.tags.map((tag) => (
-          <li
-            key={tag}
-            className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
-          >
-            {tag}
-          </li>
-        ))}
-      </ul>
+      <p className="text-sm text-slate-500">{item.role}</p>
+
+      <div className="mt-6 border-l-2 border-slate-200 pl-4">
+        <p className="text-xs font-medium tracking-wide text-slate-400 uppercase">
+          Walked into
+        </p>
+        <p className="mt-1 leading-relaxed text-slate-500">{item.before}</p>
+      </div>
+
+      <div className="border-accent mt-5 border-l-2 pl-4">
+        <p className="text-accent text-xs font-medium tracking-wide uppercase">
+          Left behind
+        </p>
+        <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+          {item.result}
+        </p>
+        <p className="mt-1 leading-relaxed text-slate-800">{item.after}</p>
+      </div>
     </article>
   );
 }

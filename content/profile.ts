@@ -3,23 +3,24 @@
  *
  * To update the site, edit the values below and push to main. Vercel
  * redeploys automatically.
+ *
+ * The brand in one line: when important work has no clear owner, I take it
+ * and make it move. Every piece of copy should prove that, in plain words
+ * and numbers. If a sentence could sit on any consultant's site, cut it.
  */
 
-export type Work = {
+export type Case = {
   /** Client or product name. For anonymised work, describe the client instead, e.g. "Nordic media group". */
   client: string;
   title: string;
   role: string;
   period: string;
-  summary: string;
-  tags: string[];
-};
-
-export type Role = {
-  title: string;
-  company: string;
-  period: string;
-  summary?: string;
+  /** What I walked into. */
+  before: string;
+  /** What I left behind. */
+  after: string;
+  /** The one number or word that sums up the result. */
+  result: string;
 };
 
 export const profile = {
@@ -27,9 +28,12 @@ export const profile = {
   fullName: "Christian Lebeck Poulsen",
   location: "Copenhagen, Denmark",
   headline: "Tech product leader at Netlight",
-  tagline: "I help organisations move from ambiguity to direction.",
+  promise: "When nobody owns it, I do.",
   intro:
-    "I work where technology, product and business meet, often where ownership is unclear, pressure is high and dependencies are heavy. I set strategy, define outcomes and help teams deliver with confidence. Today I lead platforms, programmes and product teams in large organisations and startups.",
+    "I take on the important work that has no clear owner, and make it move. I started as an engineer, so I can speak engineering, product and business, and earn trust on every side of a messy problem.",
+  /** Used for search results and link previews. */
+  description:
+    "Christian Lebeck is a tech product leader at Netlight in Copenhagen. He takes on the important work that has no clear owner, and makes it move.",
   linkedInUrl: "https://www.linkedin.com/in/christian-lebeck/",
   siteUrl: "https://christianlebeck.com",
   photo: {
@@ -39,89 +43,65 @@ export const profile = {
     height: 1843,
   },
 
-  work: [
+  // Strongest first. Each case is what I walked into and what I left behind.
+  cases: [
+    {
+      client: "JP/Politikens Hus",
+      title: "Event platform",
+      role: "Technical Product Manager",
+      period: "2025–2026",
+      before:
+        "A shared Kafka-based event platform that nobody clearly owned, and few teams used.",
+      after:
+        "Scoped to an MVP and made self-service. Seven teams in production within six months, about half of the technical organisation.",
+      result: "7 teams",
+    },
     {
       client: "JP/Politikens Hus",
       title: "Multi-brand platform consolidation",
       role: "Programme & Transformation Lead",
       period: "2026",
-      summary:
-        "Turned an ambiguous platform consolidation and reorganisation at one of Denmark's largest media groups into a phased programme. Built its governance and operating model, and kept technology, product and leadership aligned across around 80 people.",
-      tags: [
-        "Programme management",
-        "Operating model",
-        "Executive communication",
-      ],
+      before:
+        "A platform consolidation and reorganisation across several brands, with no agreed shape.",
+      after:
+        "A phased programme with governance and an operating model, and around 80 people pulling in the same direction.",
+      result: "80 people",
     },
     {
-      client: "JP/Politikens Hus",
-      title: "Event platform, from zero to adoption",
-      role: "Technical Product Manager",
-      period: "2025–2026",
-      summary:
-        "Took product leadership of a shared Kafka-based event platform amid unclear ownership. Scoped ruthlessly to an MVP and shifted the team to self-service onboarding. Within six months, seven teams used it in production, about half of the technical organisation.",
-      tags: ["Platform product", "Strategy", "Stakeholder alignment"],
+      client: "TV 2 Danmark",
+      title: "TV 2 Play signup and checkout",
+      role: "Tech Lead & Interim Product Manager",
+      period: "2022–2025",
+      before:
+        "The team behind the flows Danes use to buy TV 2 Play had no product manager and worked from ticket to ticket.",
+      after:
+        "A discovery-led team running OKRs and experiments. It grew from two to five engineers and delivered two critical business initiatives.",
+      result: "2 → 5",
     },
     {
       client: "TV 2 Danmark",
       title: "Security compliance for TV 2 Play",
       role: "Project Lead",
       period: "2024–2025",
-      summary:
-        "Led a high-stakes compliance initiative to align the customer-facing app with industry security standards. Brought engineering, infrastructure, vendors and the steering group behind one plan, through to a successful external audit.",
-      tags: ["Compliance", "Risk management", "Change management"],
+      before:
+        "A high-stakes security standard to meet, spread across engineering, infrastructure, vendors and a steering group.",
+      after:
+        "One plan everyone stood behind, through to a passed external audit.",
+      result: "Passed",
     },
-    {
-      client: "TV 2 Danmark",
-      title: "TV 2 Play signup and checkout",
-      role: "Product Engineer, Tech Lead & Interim PM",
-      period: "2022–2025",
-      summary:
-        "Built and led the flows Danes use to buy TV 2 Play. As interim Product Manager, turned a reactive team into a discovery-led one with OKRs and experiments. The team grew from two to five engineers and delivered two critical business initiatives.",
-      tags: ["Product discovery", "OKRs", "TypeScript", "Next.js", "AWS"],
-    },
-  ] satisfies Work[] as Work[],
+  ] satisfies Case[] as Case[],
 
-  /** The "How I got here" section: a short narrative, the lesson that shaped it, then the timeline. */
-  story: {
-    paragraphs: [
-      "I started as a developer, building web apps for production line managers while studying computer science at DTU, with an exchange in Japan along the way.",
-      "At the startup Impactly, I went from developer to partner and took a product from customer research to launch, paying customers and funding. It taught me that great code is wasted on the wrong problem.",
-      "Since joining Netlight in 2022, I've grown from engineer to product and programme leader, first at TV 2 and then at JP/Politikens Hus.",
-    ],
-    lesson:
-      "There is nothing so useless as doing efficiently what should not be done at all.",
-    lessonSource: "After Peter Drucker. The lesson startup life taught me.",
-  },
+  /** Where the pattern comes from: origin, turning point, pattern. */
+  story: [
+    "I started as an engineer. At Impactly, the startup I helped build, our first product had no business model. I ran the Design Sprint that found a new direction, and that product went on to win paying customers and funding.",
+    "That's when I learned that the most valuable work is often the work nobody owns. I've been taking it on ever since.",
+  ],
 
-  // Newest first. Each summary is the turning point of that chapter.
-  experience: [
-    {
-      title: "Associate Manager & Senior Consultant",
-      company: "Netlight",
-      period: "2022–present",
-      summary:
-        "From product engineer on TV 2 Play to interim product manager, then platform and programme leadership at JP/Politikens Hus. Associate Manager since 2026.",
-    },
-    {
-      title: "Partner & Digital Product Engineer",
-      company: "Impactly",
-      period: "2020–2023",
-      summary:
-        "Moved from building the product to leading it: customer research, Design Sprints and roadmap, through to launch and early-stage funding.",
-    },
-    {
-      title: "Assistant Software Developer",
-      company: "Blackbird",
-      period: "2018–2020",
-      summary:
-        "First steps as a developer, building a data visualisation and Industry 4.0 web app with TypeScript, React and GraphQL.",
-    },
-  ] satisfies Role[] as Role[],
-
-  education: [
-    "M.Sc. Computer Science and Engineering, Technical University of Denmark (DTU)",
-    "B.Sc. Software Technology, DTU",
-    "Exchange studies in information technology, Tohoku University, Japan",
+  /** The short version, for anyone checking the facts. The full history is on LinkedIn. */
+  background: [
+    "Netlight, 2022–now",
+    "Partner at Impactly, 2020–2023",
+    "Developer at Blackbird, 2018–2020",
+    "M.Sc. Computer Science, DTU",
   ],
 };

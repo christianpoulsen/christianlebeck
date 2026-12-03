@@ -11,14 +11,14 @@ const title = `${profile.name} | ${profile.headline}`;
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title,
-  description: profile.tagline,
+  description: profile.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: "/",
     siteName: profile.name,
     title,
-    description: profile.tagline,
+    description: profile.description,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: profile.name }],
   },
   twitter: { card: "summary_large_image" },
