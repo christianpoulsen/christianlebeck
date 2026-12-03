@@ -2,7 +2,14 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --color-accent: #0f766e;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  /* Paper and ink. Emphasis comes from size and weight, not colour. */
+  --color-paper: #faf8f4;
+  --color-tone: #ece8e0;
+  --color-ink: #161616;
+  --color-muted: #6b6760;
+  --color-rule: #ddd8ce;
 }
 
 html {

@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+});
 
 const title = `${profile.name} | ${profile.headline}`;
 
@@ -33,7 +39,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#faf8f4" };
 
 export default function RootLayout({
   children,
@@ -41,8 +47,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="bg-white font-sans text-slate-700 antialiased">
+    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
+      <body className="bg-paper text-ink font-sans antialiased">
         {children}
         <Analytics />
       </body>

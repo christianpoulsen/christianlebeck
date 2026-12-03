@@ -12,15 +12,16 @@
 export type Case = {
   /** Client or product name. For anonymised work, describe the client instead, e.g. "Nordic media group". */
   client: string;
-  title: string;
   role: string;
   period: string;
-  /** What I walked into. */
-  before: string;
-  /** What I left behind. */
-  after: string;
-  /** The one number or word that sums up the result. */
+  /** The result, set large. Keep it to a number or a single word. */
   result: string;
+  /** A few words under the result that say what it counts. */
+  resultLabel: string;
+  /** One sentence: the situation I took on. Shown muted. */
+  context: string;
+  /** One sentence: what changed. Shown in full ink. */
+  outcome: string;
 };
 
 export const profile = {
@@ -28,9 +29,10 @@ export const profile = {
   fullName: "Christian Lebeck Poulsen",
   location: "Copenhagen, Denmark",
   headline: "Tech product leader at Netlight",
-  promise: "When nobody owns it, I do.",
+  /** The headline. The second part is set in italics. */
+  promise: ["When nobody owns it,", "I do."],
   intro:
-    "I take on the important work that has no clear owner, and make it move. I started as an engineer, so I can speak engineering, product and business, and earn trust on every side of a messy problem.",
+    "I take on the important work that has no clear owner, and make it move. I started as an engineer, so I speak engineering, product and business, and earn trust on every side of a messy problem.",
   /** Used for search results and link previews. */
   description:
     "Christian Lebeck is a tech product leader at Netlight in Copenhagen. He takes on the important work that has no clear owner, and makes it move.",
@@ -43,58 +45,56 @@ export const profile = {
     height: 1843,
   },
 
-  // Strongest first. Each case is what I walked into and what I left behind.
+  // Strongest first. Each case: the situation I took on, then what changed.
   cases: [
     {
       client: "JP/Politikens Hus",
-      title: "Event platform",
       role: "Technical Product Manager",
-      period: "2025–2026",
-      before:
-        "A shared Kafka-based event platform that nobody clearly owned, and few teams used.",
-      after:
-        "Scoped to an MVP and made self-service. Seven teams in production within six months, about half of the technical organisation.",
-      result: "7 teams",
+      period: "2025–26",
+      result: "7",
+      resultLabel: "teams in production",
+      context: "A shared event platform that nobody clearly owned.",
+      outcome:
+        "Six months later, half the technical organisation was using it in production.",
     },
     {
       client: "JP/Politikens Hus",
-      title: "Multi-brand platform consolidation",
       role: "Programme & Transformation Lead",
       period: "2026",
-      before:
-        "A platform consolidation and reorganisation across several brands, with no agreed shape.",
-      after:
-        "A phased programme with governance and an operating model, and around 80 people pulling in the same direction.",
-      result: "80 people",
+      result: "80",
+      resultLabel: "people, one direction",
+      context:
+        "A multi-brand platform consolidation and reorganisation, still finding its shape.",
+      outcome:
+        "Now a phased programme with clear governance and one operating model.",
     },
     {
       client: "TV 2 Danmark",
-      title: "TV 2 Play signup and checkout",
       role: "Tech Lead & Interim Product Manager",
-      period: "2022–2025",
-      before:
-        "The team behind the flows Danes use to buy TV 2 Play had no product manager and worked from ticket to ticket.",
-      after:
-        "A discovery-led team running OKRs and experiments. It grew from two to five engineers and delivered two critical business initiatives.",
-      result: "2 → 5",
+      period: "2022–25",
+      result: "2→5",
+      resultLabel: "engineers",
+      context:
+        "The TV 2 Play signup and checkout team, without a product manager.",
+      outcome:
+        "I stepped in and made it a discovery-led team. It grew and delivered two critical business initiatives.",
     },
     {
       client: "TV 2 Danmark",
-      title: "Security compliance for TV 2 Play",
       role: "Project Lead",
-      period: "2024–2025",
-      before:
-        "A high-stakes security standard to meet, spread across engineering, infrastructure, vendors and a steering group.",
-      after:
-        "One plan everyone stood behind, through to a passed external audit.",
+      period: "2024–25",
       result: "Passed",
+      resultLabel: "external audit",
+      context:
+        "A high-stakes security standard spanning engineering, infrastructure and vendors.",
+      outcome: "One plan everyone stood behind, all the way to the audit.",
     },
   ] satisfies Case[] as Case[],
 
   /** Where the pattern comes from: origin, turning point, pattern. */
   story: [
     "I started as an engineer. At Impactly, the startup I helped build, our first product had no business model. I ran the Design Sprint that found a new direction, and that product went on to win paying customers and funding.",
-    "That's when I learned that the most valuable work is often the work nobody owns. I've been taking it on ever since.",
+    "That’s when I learned that the most valuable work is often the work nobody owns. I’ve been taking it on ever since.",
   ],
 
   /** The short version, for anyone checking the facts. The full history is on LinkedIn. */

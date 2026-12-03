@@ -28,92 +28,86 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
 
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-        <span className="font-semibold tracking-tight text-slate-900">
-          {profile.name}
-        </span>
+      <header className="mx-auto flex max-w-6xl items-baseline justify-between px-4 py-6 sm:px-6">
+        <span className="text-ink font-serif text-2xl">{profile.name}</span>
         <LinkedInLink placement="header">LinkedIn ↗</LinkedInLink>
       </header>
 
       <main>
-        {/* Hero: confirm who I am, and what I'm called in for. */}
-        <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 pt-6 pb-16 sm:px-6 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-16 md:pt-12 md:pb-24">
+        {/* Hero: who I am and what I'm called in for. */}
+        <section className="mx-auto grid max-w-6xl items-end gap-10 px-4 pt-8 pb-20 sm:px-6 md:grid-cols-[1fr_20rem] md:gap-16 md:pt-16 md:pb-28 lg:grid-cols-[1fr_24rem]">
           <div>
-            <p className="text-sm font-medium tracking-wide text-slate-500 uppercase">
+            <p className="text-muted">
               {profile.headline} · {profile.location}
             </p>
-            <h1 className="mt-4 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
-              {profile.name}
+            <h1 className="text-ink mt-5 font-serif text-6xl leading-[0.95] tracking-tight text-balance sm:text-7xl lg:text-8xl">
+              {profile.promise[0]} <em>{profile.promise[1]}</em>
             </h1>
-            <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-slate-900 sm:text-6xl">
-              {profile.promise}
-            </p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-pretty">
               {profile.intro}
             </p>
-            <div className="mt-8">
+            <div className="mt-10">
               <LinkedInLink placement="hero" variant="button">
                 Connect on LinkedIn ↗
               </LinkedInLink>
             </div>
           </div>
-          <Image
-            src={profile.photo.src}
-            alt={profile.photo.alt}
-            width={profile.photo.width}
-            height={profile.photo.height}
-            priority
-            sizes="(min-width: 768px) 22rem, 70vw"
-            className="mx-auto w-2/3 max-w-xs md:w-full md:max-w-none"
-          />
+          <div className="bg-tone mx-auto aspect-[4/5] w-3/4 max-w-xs overflow-hidden md:w-full md:max-w-none">
+            <Image
+              src={profile.photo.src}
+              alt={profile.photo.alt}
+              width={profile.photo.width}
+              height={profile.photo.height}
+              priority
+              sizes="(min-width: 1024px) 24rem, (min-width: 768px) 20rem, 75vw"
+              className="h-full w-full object-cover object-top pt-6"
+            />
+          </div>
         </section>
 
         {/* Proof: the same pattern, four times. */}
-        <section aria-labelledby="work" className="bg-slate-50 py-16 md:py-24">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <h2
-              id="work"
-              className="text-2xl font-semibold tracking-tight text-balance text-slate-900 sm:text-3xl"
-            >
-              What I walked into, and what I left behind
-            </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {profile.cases.map((item) => (
-                <CaseCard key={item.client + item.title} item={item} />
-              ))}
-            </div>
-          </div>
+        <section
+          aria-labelledby="work"
+          className="mx-auto max-w-6xl px-4 sm:px-6"
+        >
+          <h2
+            id="work"
+            className="border-ink text-ink border-b pb-3 text-sm font-medium tracking-widest uppercase"
+          >
+            Selected work
+          </h2>
+          <ol className="divide-rule divide-y">
+            {profile.cases.map((item) => (
+              <CaseRow key={item.client + item.period} item={item} />
+            ))}
+          </ol>
         </section>
 
         {/* Where the pattern comes from */}
         <section
           aria-labelledby="story"
-          className="mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-24"
+          className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 md:pt-32"
         >
-          <div className="grid gap-12 md:grid-cols-[1fr_19rem] md:gap-16">
-            <div>
-              <h2
-                id="story"
-                className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
-              >
-                Where it comes from
-              </h2>
-              <div className="mt-6 max-w-2xl space-y-5 text-xl leading-relaxed text-pretty text-slate-800">
-                {profile.story.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
+          <h2
+            id="story"
+            className="border-ink text-ink border-b pb-3 text-sm font-medium tracking-widest uppercase"
+          >
+            Where it comes from
+          </h2>
+          <div className="mt-10 grid gap-12 md:grid-cols-[1fr_16rem] md:gap-16 lg:grid-cols-[1fr_18rem]">
+            <div className="text-ink max-w-3xl space-y-6 font-serif text-3xl leading-snug text-pretty sm:text-4xl sm:leading-tight">
+              {profile.story.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
-            <aside className="self-end border-t border-slate-200 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-              <h3 className="text-sm font-medium tracking-wide text-slate-500 uppercase">
-                The short version
-              </h3>
-              <ul className="mt-3 space-y-1.5 text-slate-700">
+            <aside className="self-start md:pt-2">
+              <h3 className="text-muted text-sm">The short version</h3>
+              <ul className="mt-3 space-y-2">
                 {profile.background.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm">
+              <p className="mt-5">
                 <LinkedInLink placement="background">
                   Full history on LinkedIn ↗
                 </LinkedInLink>
@@ -123,25 +117,22 @@ export default function Home() {
         </section>
 
         {/* Closing call to action */}
-        <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 md:pb-28">
-          <div className="rounded-3xl bg-slate-900 px-6 py-12 text-center text-slate-300 sm:px-12">
-            <h2 className="text-2xl font-semibold tracking-tight text-balance text-white sm:text-3xl">
-              Got something nobody owns?
-            </h2>
-            <p className="mx-auto mt-3 max-w-md">
-              Tell me about it on LinkedIn. That&apos;s the best way to reach
-              me.
-            </p>
-            <div className="mt-8">
-              <LinkedInLink placement="closing" variant="inverted">
-                Message me on LinkedIn ↗
-              </LinkedInLink>
-            </div>
+        <section className="mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 md:pt-40 md:pb-32">
+          <h2 className="text-ink font-serif text-5xl leading-none tracking-tight text-balance sm:text-7xl">
+            Got something <em>nobody owns?</em>
+          </h2>
+          <p className="mt-6 max-w-md text-lg">
+            Tell me about it on LinkedIn. That&apos;s the best way to reach me.
+          </p>
+          <div className="mt-10">
+            <LinkedInLink placement="closing" variant="button">
+              Message me on LinkedIn ↗
+            </LinkedInLink>
           </div>
         </section>
       </main>
 
-      <footer className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 border-t border-slate-200 px-4 py-8 text-sm text-slate-500 sm:px-6">
+      <footer className="border-rule text-muted mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t px-4 py-8 text-sm sm:px-6">
         <span>
           © {new Date().getFullYear()} {profile.name}
         </span>
@@ -151,33 +142,26 @@ export default function Home() {
   );
 }
 
-function CaseCard({ item }: { item: Case }) {
+function CaseRow({ item }: { item: Case }) {
   return (
-    <article className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
-      <p className="text-sm text-slate-500">
-        {item.client} · {item.period}
-      </p>
-      <h3 className="mt-1 text-lg font-semibold text-slate-900">
-        {item.title}
-      </h3>
-      <p className="text-sm text-slate-500">{item.role}</p>
-
-      <div className="mt-6 border-l-2 border-slate-200 pl-4">
-        <p className="text-xs font-medium tracking-wide text-slate-400 uppercase">
-          Walked into
-        </p>
-        <p className="mt-1 leading-relaxed text-slate-500">{item.before}</p>
-      </div>
-
-      <div className="border-accent mt-5 border-l-2 pl-4">
-        <p className="text-accent text-xs font-medium tracking-wide uppercase">
-          Left behind
-        </p>
-        <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+    <li className="grid gap-4 py-10 sm:grid-cols-[11rem_1fr] sm:gap-10 md:py-12 lg:grid-cols-[14rem_1fr]">
+      <div>
+        <p className="text-ink font-serif text-7xl leading-none tracking-tight tabular-nums lg:text-8xl">
           {item.result}
         </p>
-        <p className="mt-1 leading-relaxed text-slate-800">{item.after}</p>
+        <p className="text-muted mt-2 text-sm">{item.resultLabel}</p>
       </div>
-    </article>
+      <div className="max-w-2xl sm:pt-2">
+        <p className="text-muted text-sm">
+          {item.client} · {item.role} · {item.period}
+        </p>
+        <p className="text-muted mt-4 text-xl leading-snug text-pretty sm:text-2xl">
+          {item.context}
+        </p>
+        <p className="text-ink mt-2 text-xl leading-snug text-pretty sm:text-2xl">
+          {item.outcome}
+        </p>
+      </div>
+    </li>
   );
 }
