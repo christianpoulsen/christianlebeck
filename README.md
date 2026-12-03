@@ -1,11 +1,18 @@
 # christianlebeck.com
 
-A one-page personal site. Its job: let someone who heard about Christian
-confirm who he is in 30 seconds, then send them to LinkedIn.
+A small personal site. Its job: give someone who heard about Christian a feel
+for what it's like to work through a problem with him, then send them to
+LinkedIn for titles, dates and contact.
+
+- **Homepage:** a plain introduction, one question he is curious about with a
+  sketch, and links to the stories and LinkedIn.
+- **Selected experiences** (`/experiences`): short first-person stories.
 
 ## Updating content
 
-All text, projects and experience live in [`content/profile.ts`](content/profile.ts).
+Homepage text lives in [`content/profile.ts`](content/profile.ts) and the
+stories in [`content/experiences.ts`](content/experiences.ts). The sketch is
+`components/WorkshopSketch.tsx`.
 Edit it and push to `main`; Vercel redeploys automatically. Images go in
 `public/images/`.
 

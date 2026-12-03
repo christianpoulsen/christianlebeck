@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Caveat, Inter, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/content/profile";
 import "./globals.css";
@@ -11,6 +11,8 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
   variable: "--font-instrument",
 });
+// Handwriting, used only for labels in the sketch.
+const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 const title = `${profile.name} | ${profile.headline}`;
 
@@ -47,7 +49,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${serif.variable} ${hand.variable}`}
+    >
       <body className="bg-paper text-ink font-sans antialiased">
         {children}
         <Analytics />
