@@ -18,7 +18,6 @@ export const Navigation = () => {
       <div className="flex gap-10">
         <NavItem href="/">About</NavItem>
         {/* <NavItem href="/articles">Articles</NavItem> */}
-        <NavItem href="/contact">Contact</NavItem>
       </div>
     </Bounded>
   );

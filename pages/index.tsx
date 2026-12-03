@@ -6,7 +6,6 @@ import { PrismicRichText, PrismicText } from "@prismicio/react";
 import { Heading } from "../components/Heading";
 import { Bounded } from "../components/Bounded";
 import { ProjectPreview } from "../components/ProjectPreview";
-import { ContactForm } from "../components/ContactForm";
 
 export const getStaticProps = async ({
   previewData,
@@ -21,16 +20,15 @@ export const getStaticProps = async ({
       direction: "desc",
     },
   });
-  const contact = await client.getSingle("contact");
 
   return {
-    props: { articles, about, home, projects, contact },
+    props: { articles, about, home, projects },
   };
 };
 
 type HomePageProps = InferGetStaticPropsType<typeof getStaticProps>;
 
-const HomePage: React.FC<HomePageProps> = ({ contact, home, projects }) => {
+const HomePage: React.FC<HomePageProps> = ({ home, projects }) => {
   return (
     <Page>
       <Hero home={home} />
@@ -49,31 +47,6 @@ const HomePage: React.FC<HomePageProps> = ({ contact, home, projects }) => {
             {projects.map((project) => (
               <ProjectPreview key={project.id} project={project} />
             ))}
-          </div>
-        </Bounded>
-      </div>
-
-      <div className="">
-        <Bounded
-          as="section"
-          size="widest"
-          noYPadding
-          className="px-4"
-          innerClassName="h-full flex md:flex-row md:gap-0 gap-10 flex-col-reverse md:flex-row md:justify-between"
-        >
-          <div className="flex w-full items-end md:max-h-full md:w-1/2">
-            <PrismicNextImage
-              className="max-h-full max-w-full object-contain"
-              field={contact.data.image}
-            />
-          </div>
-
-          <div className="flex w-full flex-col py-3 align-baseline md:w-1/3 md:pt-24 ">
-            <Heading as="h2" size="3xl" className="mb-8">
-              <PrismicText field={contact.data.title} />
-            </Heading>
-
-            <ContactForm />
           </div>
         </Bounded>
       </div>
