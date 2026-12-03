@@ -7,6 +7,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
+    alternateName: profile.fullName,
     url: profile.siteUrl,
     image: profile.siteUrl + profile.photo.src,
     jobTitle: profile.headline,
@@ -71,7 +72,7 @@ export default function Home() {
             >
               Selected work
             </h2>
-            <div className="mt-10 grid gap-10 md:grid-cols-2">
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
               {profile.work.map((work) => (
                 <WorkCard key={work.client + work.title} work={work} />
               ))}
@@ -108,6 +109,15 @@ export default function Home() {
               </li>
             ))}
           </ol>
+
+          <h3 className="mt-12 text-sm font-medium tracking-wide text-slate-500 uppercase">
+            Education
+          </h3>
+          <ul className="mt-3 space-y-1">
+            {profile.education.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </section>
 
         {/* Closing call to action */}
@@ -141,18 +151,8 @@ export default function Home() {
 
 function WorkCard({ work }: { work: Work }) {
   return (
-    <article className="flex flex-col">
-      {work.image && (
-        <Image
-          src={work.image.src}
-          alt={work.image.alt}
-          width={work.image.width}
-          height={work.image.height}
-          sizes="(min-width: 768px) 30rem, 100vw"
-          className="aspect-[16/9] w-full rounded-xl object-cover object-top ring-1 ring-slate-200"
-        />
-      )}
-      <p className="mt-5 text-sm text-slate-500">
+    <article className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
+      <p className="text-sm text-slate-500">
         {work.client} · {work.period}
       </p>
       <h3 className="mt-1 text-lg font-semibold text-slate-900">
@@ -161,26 +161,18 @@ function WorkCard({ work }: { work: Work }) {
       <p className="mt-1 text-sm font-medium text-slate-600">{work.role}</p>
       <p className="mt-3 leading-relaxed">{work.summary}</p>
       <ul
-        className="mt-4 flex flex-wrap gap-2"
-        aria-label="Technologies and methods"
+        className="mt-auto flex flex-wrap gap-2 pt-5"
+        aria-label="Focus areas"
       >
         {work.tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200"
+            className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
           >
             {tag}
           </li>
         ))}
       </ul>
-      {work.url && (
-        <a
-          href={work.url}
-          className="mt-4 font-medium text-slate-900 underline-offset-4 hover:underline"
-        >
-          Read more →
-        </a>
-      )}
     </article>
   );
 }
