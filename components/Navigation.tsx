@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { useRouter } from "next/router";
-import { PropsWithChildren } from "react";
 import { Bounded } from "./Bounded";
+import { linkedInUrl } from "../site";
 
 export const Navigation = () => {
   return (
@@ -16,29 +15,10 @@ export const Navigation = () => {
       </div>
 
       <div className="flex gap-10">
-        <NavItem href="/">About</NavItem>
-        {/* <NavItem href="/articles">Articles</NavItem> */}
-        <a
-          href="https://www.linkedin.com/in/christian-lebeck/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href={linkedInUrl} target="_blank" rel="noopener noreferrer">
           LinkedIn ↗
         </a>
       </div>
     </Bounded>
-  );
-};
-
-interface NavItemProps extends PropsWithChildren {
-  href: string;
-}
-
-const NavItem: React.FC<NavItemProps> = ({ href, children }) => {
-  const { pathname } = useRouter();
-  return (
-    <div className={pathname === href ? "underline underline-offset-4" : ""}>
-      <Link href={href}>{children}</Link>
-    </div>
   );
 };

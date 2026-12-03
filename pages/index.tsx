@@ -6,13 +6,12 @@ import { PrismicRichText, PrismicText } from "@prismicio/react";
 import { Heading } from "../components/Heading";
 import { Bounded } from "../components/Bounded";
 import { ProjectPreview } from "../components/ProjectPreview";
+import { linkedInUrl, siteName, siteUrl } from "../site";
 
 export const getStaticProps = async ({
   previewData,
 }: GetStaticPropsContext) => {
   const client = createClient({ previewData });
-  const articles = await client.getAllByType("article");
-  const about = await client.getSingle("about");
   const home = await client.getSingle("home");
   const projects = await client.getAllByType("project", {
     orderings: {
@@ -22,15 +21,30 @@ export const getStaticProps = async ({
   });
 
   return {
-    props: { articles, about, home, projects },
+    props: { home, projects },
   };
 };
 
 type HomePageProps = InferGetStaticPropsType<typeof getStaticProps>;
 
 const HomePage: React.FC<HomePageProps> = ({ home, projects }) => {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteName,
+    url: siteUrl,
+    jobTitle: "Software Engineer",
+    worksFor: { "@type": "Organization", name: "Netlight" },
+    address: { "@type": "PostalAddress", addressLocality: "Copenhagen" },
+    sameAs: [linkedInUrl],
+  };
+
   return (
-    <Page>
+    <Page image={shareImageUrl(home.data.heroImage.url)}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <Hero home={home} />
 
       <div className="min-h-[75vh]">
@@ -81,9 +95,22 @@ const Hero: React.FC<Pick<HomePageProps, "home">> = ({ home }) => {
         />
       </div>
 
-      <div className="absolute bottom-0 left-[calc(50%-6px)] text-2xl">↓</div>
+      <div className="absolute bottom-0 left-[calc(50%-6px)] hidden text-2xl md:block">
+        ↓
+      </div>
     </Bounded>
   );
 };
 
 export default HomePage;
+
+/** Crop a Prismic (imgix) image to the 1200x630 size used for link previews. */
+const shareImageUrl = (url: string | null | undefined) => {
+  if (!url) return undefined;
+  const image = new URL(url);
+  image.searchParams.set("w", "1200");
+  image.searchParams.set("h", "630");
+  image.searchParams.set("fit", "crop");
+  image.searchParams.set("crop", "faces");
+  return image.toString();
+};

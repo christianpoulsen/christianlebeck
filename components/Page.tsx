@@ -1,18 +1,45 @@
 import Head from "next/head";
+import { useRouter } from "next/router";
 import { FunctionComponent, PropsWithChildren } from "react";
+import { defaultDescription, siteName, siteUrl } from "../site";
 import { Navigation } from "./Navigation";
 
-interface PageProps extends PropsWithChildren {}
+interface PageProps extends PropsWithChildren {
+  /** Page-specific title. The site name is appended automatically. */
+  title?: string;
+  description?: string;
+  /** Absolute URL of the image shown when the page is shared. */
+  image?: string;
+}
 
-export const Page: FunctionComponent<PageProps> = ({ children }) => {
+export const Page: FunctionComponent<PageProps> = ({
+  title,
+  description = defaultDescription,
+  image,
+  children,
+}) => {
+  const { asPath } = useRouter();
+  const fullTitle = title ? `${title} | ${siteName}` : siteName;
+  const url = siteUrl + (asPath === "/" ? "" : asPath.split(/[?#]/)[0]);
+
   return (
     <div className="m-0 h-full w-full p-0 text-slate-700">
       <Head>
-        <title>Christian Lebeck</title>
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={url} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        {image && <meta property="og:image" content={image} />}
         <meta
-          name="description"
-          content="Content sharing website by Christian Lebeck"
+          name="twitter:card"
+          content={image ? "summary_large_image" : "summary"}
         />
+
         <link rel="icon" href="/favicon.ico" />
         <link
           rel="apple-touch-icon"

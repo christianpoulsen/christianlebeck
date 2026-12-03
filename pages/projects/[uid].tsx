@@ -4,7 +4,6 @@ import * as prismicH from "@prismicio/helpers";
 import { PrismicText, SliceZone } from "@prismicio/react";
 import { components } from "../../slices";
 import { Page } from "../../components/Page";
-import Head from "next/head";
 import { Bounded } from "../../components/Bounded";
 import Link from "next/link";
 import { Heading } from "../../components/Heading";
@@ -20,7 +19,10 @@ export async function getStaticPaths() {
   const client = createClient();
   const projects = await client.getAllByType("project");
 
-  const paths = projects.map((project) => prismicH.asLink(project));
+  // Only build pages for projects marked as shown in Prismic.
+  const paths = projects
+    .filter((project) => project.data.show)
+    .map((project) => prismicH.asLink(project));
 
   return {
     paths,
@@ -36,6 +38,8 @@ export const getStaticProps = async ({
   const project = params
     ? await client.getByUID("project", params.uid as string)
     : undefined;
+
+  if (!project?.data.show) return { notFound: true };
 
   return {
     props: { project },
@@ -54,10 +58,11 @@ export const Project: React.FC<ProjectProps> = ({ project }) => {
     );
 
   return (
-    <Page>
-      <Head>
-        <title>{prismicH.asText(project.data.title)}</title>
-      </Head>
+    <Page
+      title={prismicH.asText(project.data.title)}
+      description={prismicH.asText(project.data.featuredText) || undefined}
+      image={project.data.featuredImage.url ?? undefined}
+    >
       <Bounded className="pb-0" innerClassName="pb-0">
         <Link
           href="/"

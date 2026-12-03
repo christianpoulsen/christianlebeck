@@ -2,18 +2,16 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
-  // The contact form was removed; send old links to the home page.
   async redirects() {
-    return [{ source: "/contact", destination: "/", permanent: true }];
+    // Retired pages: send old links to the home page.
+    return [
+      "/contact",
+      "/about",
+      "/dashboard",
+      "/articles",
+      "/articles/:uid",
+    ].map((source) => ({ source, destination: "/", permanent: true }));
   },
-  // async rewrites() {
-  //   return [
-  //     {
-  //       source: "/articles",
-  //       destination: "/",
-  //     },
-  //   ];
-  // },
 };
 
 module.exports = nextConfig;
