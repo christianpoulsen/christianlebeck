@@ -80,18 +80,37 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experience */}
+        {/* How I got here: the story, the lesson, then the timeline */}
         <section
-          aria-labelledby="experience"
+          aria-labelledby="story"
           className="mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-24"
         >
           <h2
-            id="experience"
+            id="story"
             className="text-2xl font-semibold tracking-tight text-slate-900"
           >
-            Experience
+            How I got here
           </h2>
-          <ol className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+          <div className="mt-6 grid gap-10 md:grid-cols-[1fr_20rem] md:gap-16">
+            <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-pretty">
+              {profile.story.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <figure className="self-start border-l-2 border-slate-900 pl-5">
+              <blockquote className="text-xl font-medium tracking-tight text-balance text-slate-900">
+                &ldquo;{profile.story.lesson}&rdquo;
+              </blockquote>
+              <figcaption className="mt-3 text-sm text-slate-500">
+                {profile.story.lessonSource}
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 className="mt-14 text-sm font-medium tracking-wide text-slate-500 uppercase">
+            Experience
+          </h3>
+          <ol className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
             {profile.experience.map((role) => (
               <li
                 key={role.company + role.period}

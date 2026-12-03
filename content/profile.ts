@@ -29,7 +29,7 @@ export const profile = {
   headline: "Tech product leader at Netlight",
   tagline: "I help organisations move from ambiguity to direction.",
   intro:
-    "I work where technology, product and business meet, often where ownership is unclear, pressure is high and dependencies are heavy. I set strategy, define outcomes and help teams deliver with confidence. I started as a software engineer, and today I lead platforms, programmes and product teams in large organisations and startups.",
+    "I work where technology, product and business meet, often where ownership is unclear, pressure is high and dependencies are heavy. I set strategy, define outcomes and help teams deliver with confidence. Today I lead platforms, programmes and product teams in large organisations and startups.",
   linkedInUrl: "https://www.linkedin.com/in/christian-lebeck/",
   siteUrl: "https://christianlebeck.com",
   photo: {
@@ -82,25 +82,40 @@ export const profile = {
     },
   ] satisfies Work[] as Work[],
 
+  /** The "How I got here" section: a short narrative, the lesson that shaped it, then the timeline. */
+  story: {
+    paragraphs: [
+      "I started as a developer, building web apps for production line managers while studying computer science at DTU, with an exchange in Japan along the way.",
+      "At the startup Impactly, I went from developer to partner and took a product from customer research to launch, paying customers and funding. It taught me that great code is wasted on the wrong problem.",
+      "Since joining Netlight in 2022, I've grown from engineer to product and programme leader, first at TV 2 and then at JP/Politikens Hus.",
+    ],
+    lesson:
+      "There is nothing so useless as doing efficiently what should not be done at all.",
+    lessonSource: "After Peter Drucker. The lesson startup life taught me.",
+  },
+
+  // Newest first. Each summary is the turning point of that chapter.
   experience: [
     {
       title: "Associate Manager & Senior Consultant",
       company: "Netlight",
       period: "2022–present",
       summary:
-        "Tech and product management consulting. Assignments at JP/Politikens Hus and TV 2 Danmark, and startup mentor in Netlight's innovation programme.",
+        "From product engineer on TV 2 Play to interim product manager, then platform and programme leadership at JP/Politikens Hus. Associate Manager since 2026.",
     },
     {
       title: "Partner & Digital Product Engineer",
       company: "Impactly",
       period: "2020–2023",
       summary:
-        "Led product development of a social impact measurement platform, from customer research to launch, early customers and funding.",
+        "Moved from building the product to leading it: customer research, Design Sprints and roadmap, through to launch and early-stage funding.",
     },
     {
       title: "Assistant Software Developer",
       company: "Blackbird",
       period: "2018–2020",
+      summary:
+        "First steps as a developer, building a data visualisation and Industry 4.0 web app with TypeScript, React and GraphQL.",
     },
   ] satisfies Role[] as Role[],
 
