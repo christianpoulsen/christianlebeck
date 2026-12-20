@@ -6,8 +6,8 @@ import { profile } from "@/content/profile";
 type Props = {
   /** Where on the page the link sits, so analytics can tell them apart. */
   placement: string;
-  /** "large" matches the big serif links on the homepage. */
-  variant?: "inline" | "large";
+  /** "prose" sits inside a sentence: it takes the sentence's type and has no icon. */
+  variant?: "inline" | "prose";
   className?: string;
   children: React.ReactNode;
 };
@@ -20,20 +20,20 @@ export function LinkedInLink({
   children,
 }: Props) {
   const style = {
-    inline: "font-medium",
-    large: "font-serif text-3xl sm:text-4xl",
+    inline: "inline-flex items-baseline gap-1.5 font-medium",
+    prose: "",
   }[variant];
   return (
     <a
       href={profile.linkedInUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${style} text-ink decoration-rule hover:decoration-ink inline-flex items-baseline gap-1.5 underline decoration-1 underline-offset-4 transition-colors ${className}`}
+      className={`${style} text-ink decoration-rule hover:decoration-ink underline decoration-1 underline-offset-4 transition-colors ${className}`}
       onClick={() => track("LinkedIn click", { placement })}
     >
       {children}
-      <ExternalIcon />
-      <span className="sr-only">(opens in a new tab)</span>
+      {variant === "inline" && <ExternalIcon />}
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }

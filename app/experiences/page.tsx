@@ -69,9 +69,11 @@ export default function Experiences() {
 
         <ul className="divide-rule border-rule mt-20 divide-y border-y md:mt-28">
           <li className="py-8">
-            <LinkedInLink placement="experiences" variant="large">
-              Find me on LinkedIn
-            </LinkedInLink>
+            <p className="text-ink font-serif text-3xl sm:text-4xl">
+              <LinkedInLink placement="experiences" variant="prose">
+                {profile.closing.link}
+              </LinkedInLink>
+            </p>
           </li>
           <li className="py-8">
             <Link
