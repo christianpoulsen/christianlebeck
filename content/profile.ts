@@ -10,6 +10,18 @@
  * Titles, dates and contact live on LinkedIn.
  */
 
+import type { SketchName } from "@/components/sketches/data";
+
+export type Section = {
+  /** One of the section's own lines, set large above it. */
+  pull: string;
+  paragraphs: string[];
+  /** A sketch from components/sketches/data.ts. */
+  sketch: SketchName;
+  /** "beside": a small card next to the text. "below": larger, under the text. */
+  sketchPlacement: "beside" | "below";
+};
+
 export const profile = {
   name: "Christian Lebeck",
   fullName: "Christian Lebeck Poulsen",
@@ -17,17 +29,50 @@ export const profile = {
   /** Short role line for search results and structured data. */
   headline: "Product and technology at Netlight",
   greeting: "Hello, I’m Christian.",
-  /** The homepage text, one string per paragraph. The sketch follows it. */
-  intro: [
+  /** The first paragraph, right under the greeting. */
+  opening:
     "My work sits at the intersection of software and business, at Netlight in Copenhagen. My background is in software engineering, but my heart is in solving problems that mean something to us.",
-    "Your world, like mine, has probably become more and more digital. Early in my career, that realisation made me want to master it – or at least understand, control and shape it.",
-    "The funny thing is that having an impact in the digital world depends heavily on understanding the human one. Why do people choose this over that? What would make them go from that to this? Behaviour. And understanding why we do what we do is a skill rooted deeply in the human world, the one we seek to influence through the digital one.",
-    "That’s why I love working with designers. Not just for their obsessive focus on users and our human quirks, but for how they think. They untangle complex problems, and they manage to utilise our own strengths as humans through visual elements and storytelling, making it easier for everyone involved to understand what it is we are looking at.",
-    "I’d love to be a designer myself. I might never get the touch for details, but that’s fine, as long as I can learn to think and show the world like one.",
-    "I respect business people when they’re faced with a choice and its consequences. They have to make sure the solution is financially sustainable, so it can live for as long as it provides value. Because a product that helps people but can’t pay for itself will, at some point, stop helping those people.",
-    "Then there are those who not only understand the realities of the human world, but seek inspiration and create visions to move the edges of what the digital world can do for it. They confer with engineers and designers on what’s possible right now, and what would have to be true to make something new possible. Those are the ones I admire.",
-    "When all three are in the room, magic happens. Part of me is each and every one of them. Each brings strengths to the table, and being a bit of all three helps me work with exactly these roles. It helps me empathise and understand the work, speak multiple languages and translate across functions. And, more often than not, it helps me shape a shared goal, set expectations for how each one’s strengths are used, and make sure boundaries and responsibilities are clear, so everyone knows who does what. That’s when the magic happens.",
-  ],
+  /**
+   * The rest of the homepage text, split into sections. Each section opens
+   * with one of its own lines set large, and has a sketch.
+   */
+  sections: [
+    {
+      pull: "Why do people choose this over that?",
+      paragraphs: [
+        "Your world, like mine, has probably become more and more digital. Early in my career, that realisation made me want to master it – or at least understand, control and shape it.",
+        "The funny thing is that having an impact in the digital world depends heavily on understanding the human one. Why do people choose this over that? What would make them go from that to this? Behaviour. And understanding why we do what we do is a skill rooted deeply in the human world, the one we seek to influence through the digital one.",
+      ],
+      sketch: "choose",
+      sketchPlacement: "beside",
+    },
+    {
+      pull: "They untangle complex problems.",
+      paragraphs: [
+        "That’s why I love working with designers. Not just for their obsessive focus on users and our human quirks, but for how they think. They untangle complex problems, and they manage to utilise our own strengths as humans through visual elements and storytelling, making it easier for everyone involved to understand what it is we are looking at.",
+        "I’d love to be a designer myself. I might never get the touch for details, but that’s fine, as long as I can learn to think and show the world like one.",
+      ],
+      sketch: "untangle",
+      sketchPlacement: "beside",
+    },
+    {
+      pull: "What would have to be true?",
+      paragraphs: [
+        "I respect business people when they’re faced with a choice and its consequences. They have to make sure the solution is financially sustainable, so it can live for as long as it provides value. Because a product that helps people but can’t pay for itself will, at some point, stop helping those people.",
+        "Then there are those who not only understand the realities of the human world, but seek inspiration and create visions to move the edges of what the digital world can do for it. They confer with engineers and designers on what’s possible right now, and what would have to be true to make something new possible. Those are the ones I admire.",
+      ],
+      sketch: "fork",
+      sketchPlacement: "beside",
+    },
+    {
+      pull: "That’s when the magic happens.",
+      paragraphs: [
+        "When all three are in the room, magic happens. Part of me is each and every one of them. Each brings strengths to the table, and being a bit of all three helps me work with exactly these roles. It helps me empathise and understand the work, speak multiple languages and translate across functions. And, more often than not, it helps me shape a shared goal, set expectations for how each one’s strengths are used, and make sure boundaries and responsibilities are clear, so everyone knows who does what. That’s when the magic happens.",
+      ],
+      sketch: "decide",
+      sketchPlacement: "below",
+    },
+  ] satisfies Section[] as Section[],
   /** The last line on the page. The middle part is the link to LinkedIn. */
   closing: {
     before: "Monologue over.",

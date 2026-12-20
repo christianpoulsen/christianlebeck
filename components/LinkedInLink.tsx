@@ -6,7 +6,10 @@ import { profile } from "@/content/profile";
 type Props = {
   /** Where on the page the link sits, so analytics can tell them apart. */
   placement: string;
-  /** "prose" sits inside a sentence: it takes the sentence's type and has no icon. */
+  /**
+   * "prose" sits inside a sentence: it takes the sentence's type and has no
+   * icon. It stays in one piece when the sentence wraps.
+   */
   variant?: "inline" | "prose";
   className?: string;
   children: React.ReactNode;
@@ -21,7 +24,10 @@ export function LinkedInLink({
 }: Props) {
   const style = {
     inline: "inline-flex items-baseline gap-1.5 font-medium",
-    prose: "",
+    // One box, so the focus outline is a single rectangle. As plain inline
+    // text, balanced wrapping can move the hidden "opens in a new tab" text to
+    // the next line, and the outline then draws a stray sliver there.
+    prose: "inline-block",
   }[variant];
   return (
     <a

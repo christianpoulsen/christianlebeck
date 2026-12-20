@@ -1,9 +1,10 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { LinkedInLink } from "@/components/LinkedInLink";
 import { ArrowIcon, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { WorkshopSketch } from "@/components/WorkshopSketch";
+import { Sketch } from "@/components/Sketch";
 import { publishedExperiences } from "@/content/experiences";
-import { profile } from "@/content/profile";
+import { profile, type Section } from "@/content/profile";
 
 export default function Home() {
   const personJsonLd = {
@@ -38,17 +39,14 @@ export default function Home() {
           <h1 className="text-ink font-serif text-6xl leading-none tracking-tight sm:text-8xl">
             {profile.greeting}
           </h1>
-          <div className="mt-10 max-w-2xl space-y-6 text-xl leading-relaxed text-pretty">
-            {profile.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          <p className="mt-10 max-w-2xl text-xl leading-relaxed text-pretty">
+            {profile.opening}
+          </p>
         </section>
 
-        {/* The sketch: many options, one choice. */}
-        <figure className="ring-rule mt-12 max-w-3xl rounded-sm bg-white p-2 shadow-sm ring-1 sm:p-8 md:mt-16">
-          <WorkshopSketch className="h-auto w-full" />
-        </figure>
+        {profile.sections.map((section) => (
+          <StorySection key={section.sketch} section={section} />
+        ))}
 
         {/* The stories, once any are published. */}
         {publishedExperiences.length > 0 && (
@@ -65,16 +63,70 @@ export default function Home() {
         )}
 
         {/* The way out. */}
-        <p className="text-ink mt-20 max-w-3xl font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl md:mt-28">
-          {profile.closing.before}{" "}
-          <LinkedInLink placement="home" variant="prose">
-            {profile.closing.link}
-          </LinkedInLink>{" "}
-          {profile.closing.after}
-        </p>
+        <div className="border-rule mt-16 border-t pt-10 md:mt-24 md:pt-14">
+          <p className="text-ink max-w-3xl font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl">
+            {profile.closing.before}{" "}
+            <LinkedInLink placement="home" variant="prose">
+              {profile.closing.link}
+            </LinkedInLink>{" "}
+            {profile.closing.after}
+          </p>
+        </div>
       </main>
 
       <SiteFooter />
     </>
+  );
+}
+
+/** How many grid rows a sketch beside the text spans: one per paragraph. */
+const rowSpan: Record<number, string> = {
+  1: "lg:row-span-1",
+  2: "lg:row-span-2",
+  3: "lg:row-span-3",
+};
+
+/**
+ * One part of the text: a large line, the paragraphs and a sketch.
+ *
+ * On a wide screen a "beside" sketch sits in a column to the right of the
+ * paragraphs. On a narrow one it comes after the first paragraph. A "below"
+ * sketch always follows the text and is as wide as the text column.
+ */
+function StorySection({ section }: { section: Section }) {
+  const headingId = `section-${section.sketch}`;
+  const beside = section.sketchPlacement === "beside";
+  const sketchAfter = beside ? 0 : section.paragraphs.length - 1;
+
+  return (
+    <section
+      aria-labelledby={headingId}
+      className="border-rule mt-16 grid grid-cols-1 gap-x-12 gap-y-6 border-t pt-10 md:mt-24 md:pt-14 lg:grid-cols-[minmax(0,1fr)_20rem]"
+    >
+      <h2
+        id={headingId}
+        className="text-ink mb-2 font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:col-span-2"
+      >
+        {section.pull}
+      </h2>
+      {section.paragraphs.map((paragraph, i) => (
+        <Fragment key={paragraph}>
+          <p className="max-w-2xl text-xl leading-relaxed text-pretty lg:col-start-1">
+            {paragraph}
+          </p>
+          {i === sketchAfter && (
+            <figure
+              className={
+                beside
+                  ? `ring-rule my-2 max-w-sm self-start rounded-sm bg-white p-3 shadow-sm ring-1 lg:col-start-2 lg:row-start-2 lg:my-0 ${rowSpan[section.paragraphs.length]}`
+                  : "ring-rule mt-4 max-w-2xl rounded-sm bg-white p-2 shadow-sm ring-1 sm:p-6 lg:col-start-1"
+              }
+            >
+              <Sketch name={section.sketch} className="h-auto w-full" />
+            </figure>
+          )}
+        </Fragment>
+      ))}
+    </section>
   );
 }

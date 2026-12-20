@@ -1,6 +1,6 @@
 # Homepage text, version 3: a mix of versions 1 and 2
 
-Drafted 2026-12-20. Not on the site.
+Drafted 2026-12-20. This is the version on the site, where it is split into sections with a sketch each.
 
 **Hello, I’m Christian.**
 
