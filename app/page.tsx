@@ -45,7 +45,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* His wish to think and show like a designer, then the sketch. */}
+        {/* The sketch: many options, one choice. */}
         <figure className="ring-rule mt-12 max-w-3xl rounded-sm bg-white p-2 shadow-sm ring-1 sm:p-8 md:mt-16">
           <WorkshopSketch className="h-auto w-full" />
         </figure>
