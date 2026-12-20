@@ -316,61 +316,6 @@ function fork() {
   );
 }
 
-/**
- * The earlier drawing for the last section, made for a text about workshops.
- * It is not on the page: content/profile.ts uses "room". Kept until Christian
- * has chosen between the two.
- */
-function decide() {
-  begin(7);
-  const ideas = [
-    note(28, 22, 52, -6),
-    note(96, 82, 52, 4),
-    note(22, 142, 52, 3),
-    note(98, 204, 52, -4),
-    note(30, 258, 50, 5),
-  ];
-  const box = { x: 258, y: 88, w: 156, h: 150 };
-  push(
-    gen.rectangle(
-      box.x,
-      box.y,
-      box.w,
-      box.h,
-      opts({ strokeWidth: 2.6, roughness: 1.4 }),
-    ),
-  );
-  const targets = [112, 138, 163, 188, 214];
-  ideas.forEach((idea, i) => {
-    const from = [idea.right[0] + 8, idea.right[1]];
-    arrow(from, [box.x - 6, targets[i]], [-14, -6, 0, 8, 14][i]);
-  });
-  // What happens inside the box.
-  const rnd = random(3);
-  const scribble = [];
-  for (let i = 0; i < 24; i++) {
-    scribble.push([
-      box.x + 20 + rnd() * (box.w - 40),
-      box.y + 58 + rnd() * (box.h - 74),
-    ]);
-  }
-  push(
-    gen.curve(
-      scribble,
-      opts({ stroke: PENCIL, strokeWidth: 1.3, roughness: 1.6 }),
-    ),
-  );
-  // One thing leaves.
-  arrow([box.x + box.w + 8, box.y + box.h / 2], [520, 163], -6, 2.2);
-  note(532, 128, 70, -3);
-  label("decide", 336, 132, 42);
-  return finish(
-    640,
-    320,
-    "Five sticky notes with arrows leading into a box marked decide. Inside the box is a tangle of lines. One arrow leads out to a single sticky note.",
-  );
-}
-
 /** "That's when the magic happens." All three are in the room. */
 function room() {
   begin(401);
@@ -412,7 +357,6 @@ const sketches = {
   choose: choose(),
   untangle: untangle(),
   fork: fork(),
-  decide: decide(),
   room: room(),
 };
 
