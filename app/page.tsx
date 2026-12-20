@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { LinkedInLink } from "@/components/LinkedInLink";
 import { ArrowIcon, SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -12,7 +11,6 @@ export default function Home() {
     name: profile.name,
     alternateName: profile.fullName,
     url: profile.siteUrl,
-    image: profile.siteUrl + profile.photo.src,
     jobTitle: profile.headline,
     worksFor: { "@type": "Organization", name: "Netlight" },
     description: profile.description,
@@ -34,27 +32,14 @@ export default function Home() {
       <SiteHeader />
 
       <main className="mx-auto max-w-5xl px-4 sm:px-6">
-        {/* A plain introduction and a face. */}
-        <section className="grid grid-cols-1 items-center gap-10 pt-8 md:grid-cols-[1fr_18rem] md:gap-16 md:pt-16">
-          <div>
-            <h1 className="text-ink font-serif text-6xl leading-none tracking-tight sm:text-7xl">
-              {profile.greeting}
-            </h1>
-            <p className="mt-6 max-w-lg text-xl leading-relaxed text-pretty">
-              {profile.intro}
-            </p>
-          </div>
-          <div className="bg-tone aspect-[4/5] w-2/3 max-w-[16rem] overflow-hidden md:w-full md:max-w-none">
-            <Image
-              src={profile.photo.src}
-              alt={profile.photo.alt}
-              width={profile.photo.width}
-              height={profile.photo.height}
-              priority
-              sizes="(min-width: 768px) 18rem, 66vw"
-              className="h-full w-full object-cover object-top pt-5"
-            />
-          </div>
+        {/* A plain introduction. */}
+        <section className="pt-12 md:pt-24">
+          <h1 className="text-ink font-serif text-6xl leading-none tracking-tight sm:text-8xl">
+            {profile.greeting}
+          </h1>
+          <p className="mt-8 max-w-xl text-xl leading-relaxed text-pretty sm:text-2xl sm:leading-relaxed">
+            {profile.intro}
+          </p>
         </section>
 
         {/* Something I'm curious about, and a sketch of it. */}
@@ -95,7 +80,7 @@ export default function Home() {
               Find me on LinkedIn
             </LinkedInLink>
             <p className="text-muted mt-2">
-              Titles, dates and a way to get in touch.
+              My work history, and the easiest way to reach me.
             </p>
           </li>
         </ul>

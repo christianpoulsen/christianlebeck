@@ -23,12 +23,6 @@ export const profile = {
     "Hi, I’m Christian. I work with product and technology at Netlight in Copenhagen. I started out as a software engineer.",
   linkedInUrl: "https://www.linkedin.com/in/christian-lebeck/",
   siteUrl: "https://christianlebeck.com",
-  photo: {
-    src: "/images/christian.png",
-    alt: "Portrait of Christian Lebeck, smiling",
-    width: 1200,
-    height: 1843,
-  },
 
   /** One thing I'm curious about right now, shown with a sketch. */
   curiosity: {

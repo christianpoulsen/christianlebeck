@@ -12,9 +12,10 @@ LinkedIn for titles, dates and contact.
 
 Homepage text lives in [`content/profile.ts`](content/profile.ts) and the
 stories in [`content/experiences.ts`](content/experiences.ts). The sketch is
-`components/WorkshopSketch.tsx`.
-Edit it and push to `main`; Vercel redeploys automatically. Images go in
-`public/images/`.
+`components/WorkshopSketch.tsx`. The link preview (`app/opengraph-image.tsx`)
+and the favicons are typographic and use the bundled Instrument Serif font in
+`assets/fonts/` (SIL Open Font License).
+Edit it and push to `main`; Vercel redeploys automatically.
 
 ## Development
 

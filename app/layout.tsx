@@ -27,7 +27,6 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title,
     description: profile.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: profile.name }],
   },
   twitter: { card: "summary_large_image" },
   manifest: "/site.webmanifest",

@@ -12,7 +12,12 @@ export const metadata: Metadata = {
   title: `Selected experiences | ${profile.name}`,
   description,
   alternates: { canonical: "/experiences" },
-  openGraph: { title: `Selected experiences | ${profile.name}`, description },
+  openGraph: {
+    title: `Selected experiences | ${profile.name}`,
+    description,
+    // Reuse the site's typographic link preview.
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
 };
 
 export default function Experiences() {
