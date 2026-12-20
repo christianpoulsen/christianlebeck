@@ -24,12 +24,6 @@ export const profile = {
   linkedInUrl: "https://www.linkedin.com/in/christian-lebeck/",
   siteUrl: "https://christianlebeck.com",
 
-  /** One thing I'm curious about right now, shown with a sketch. */
-  curiosity: {
-    question: "Can you draw a workshop on one page?",
-    text: "I’ve been trying to plan workshops with boxes and arrows. The bit I keep getting stuck on is the box marked “decide”. Quite a lot has to happen in that box.",
-  },
-
   /** The homepage link to the Selected experiences page. */
   experiencesLink: {
     label: "A few things I’ve worked on",

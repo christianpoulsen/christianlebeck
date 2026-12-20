@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LinkedInLink } from "@/components/LinkedInLink";
 import { ArrowIcon, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { WorkshopSketch } from "@/components/WorkshopSketch";
 import { publishedExperiences } from "@/content/experiences";
 import { profile } from "@/content/profile";
 
@@ -42,21 +43,10 @@ export default function Home() {
           </p>
         </section>
 
-        {/* Something I'm curious about. */}
-        <section
-          aria-labelledby="curiosity"
-          className="mt-20 max-w-2xl md:mt-28"
-        >
-          <h2
-            id="curiosity"
-            className="text-ink font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl"
-          >
-            {profile.curiosity.question}
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-pretty sm:text-xl sm:leading-relaxed">
-            {profile.curiosity.text}
-          </p>
-        </section>
+        {/* The sketch. Words for it will come from Christian. */}
+        <figure className="ring-rule mt-16 max-w-3xl rounded-sm bg-white p-2 shadow-sm ring-1 sm:p-8 md:mt-24">
+          <WorkshopSketch className="h-auto w-full" />
+        </figure>
 
         {/* Where to go next: the stories (once any are published), then LinkedIn. */}
         <ul className="divide-rule border-rule mt-20 divide-y border-y md:mt-28">
