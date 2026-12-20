@@ -162,6 +162,25 @@ function arc(from, control, to, steps = 6) {
   return points;
 }
 
+/** A four-pointed spark, the kind people draw for "magic". */
+function spark(cx, cy, r, w = 1.6) {
+  const q = r * 0.2;
+  const d = [
+    `M ${cx} ${cy - r}`,
+    `Q ${cx + q} ${cy - q} ${cx + r} ${cy}`,
+    `Q ${cx + q} ${cy + q} ${cx} ${cy + r}`,
+    `Q ${cx - q} ${cy + q} ${cx - r} ${cy}`,
+    `Q ${cx - q} ${cy - q} ${cx} ${cy - r}`,
+    "Z",
+  ].join(" ");
+  push(
+    gen.path(
+      d,
+      opts({ fill: NOTE, fillStyle: "solid", strokeWidth: w, roughness: 0.5 }),
+    ),
+  );
+}
+
 function finish(width, height, title) {
   return { width, height, title, strokes, labels };
 }
@@ -297,7 +316,11 @@ function fork() {
   );
 }
 
-/** "That's when the magic happens." */
+/**
+ * The earlier drawing for the last section, made for a text about workshops.
+ * It is not on the page: content/profile.ts uses "room". Kept until Christian
+ * has chosen between the two.
+ */
 function decide() {
   begin(7);
   const ideas = [
@@ -348,11 +371,49 @@ function decide() {
   );
 }
 
+/** "That's when the magic happens." All three are in the room. */
+function room() {
+  begin(401);
+  const roles = [
+    note(34, 36, 60, -6),
+    note(100, 130, 60, 4),
+    note(30, 224, 60, 5),
+  ];
+  const box = { x: 258, y: 88, w: 156, h: 150 };
+  push(
+    gen.rectangle(
+      box.x,
+      box.y,
+      box.w,
+      box.h,
+      opts({ strokeWidth: 2.6, roughness: 1.4 }),
+    ),
+  );
+  const targets = [124, 163, 202];
+  roles.forEach((role, i) => {
+    const from = [role.right[0] + 8, role.right[1]];
+    arrow(from, [box.x - 6, targets[i]], [-12, 0, 12][i]);
+  });
+  // What happens when all three are in the room.
+  spark(336, 166, 38);
+  spark(384, 120, 13, 1.3);
+  spark(292, 212, 10, 1.3);
+  // One thing leaves.
+  arrow([box.x + box.w + 8, box.y + box.h / 2], [520, 163], -6, 2.2);
+  note(532, 128, 70, -3);
+  return finish(
+    640,
+    320,
+    "Three sticky notes with arrows leading into a box. Inside the box are sparks. One arrow leads out to a single sticky note.",
+  );
+}
+
 const sketches = {
   choose: choose(),
   untangle: untangle(),
   fork: fork(),
   decide: decide(),
+  room: room(),
 };
 
 const body = Object.entries(sketches)

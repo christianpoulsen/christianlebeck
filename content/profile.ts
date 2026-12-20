@@ -69,7 +69,7 @@ export const profile = {
       paragraphs: [
         "When all three are in the room, magic happens. Part of me is each and every one of them. Each brings strengths to the table, and being a bit of all three helps me work with exactly these roles. It helps me empathise and understand the work, speak multiple languages and translate across functions. And, more often than not, it helps me shape a shared goal, set expectations for how each one’s strengths are used, and make sure boundaries and responsibilities are clear, so everyone knows who does what. That’s when the magic happens.",
       ],
-      sketch: "decide",
+      sketch: "room",
       sketchPlacement: "below",
     },
   ] satisfies Section[] as Section[],
