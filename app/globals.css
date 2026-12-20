@@ -2,8 +2,24 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  /* Paper and ink. Emphasis comes from size and weight, not colour. */
+  --color-paper: #faf8f4;
+  --color-tone: #ece8e0;
+  --color-ink: #161616;
+  --color-muted: #6b6760;
+  --color-rule: #ddd8ce;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* One visible focus style for every link and control. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
 }

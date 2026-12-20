@@ -1,6 +1,10 @@
-import Image from "next/image";
+import { Fragment } from "react";
+import Link from "next/link";
 import { LinkedInLink } from "@/components/LinkedInLink";
-import { profile, type Work } from "@/content/profile";
+import { ArrowIcon, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { Sketch } from "@/components/Sketch";
+import { publishedExperiences } from "@/content/experiences";
+import { profile, type Section } from "@/content/profile";
 
 export default function Home() {
   const personJsonLd = {
@@ -9,8 +13,10 @@ export default function Home() {
     name: profile.name,
     alternateName: profile.fullName,
     url: profile.siteUrl,
-    image: profile.siteUrl + profile.photo.src,
     jobTitle: profile.headline,
+    worksFor: { "@type": "Organization", name: "Netlight" },
+    description: profile.description,
+    alumniOf: "Technical University of Denmark",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Copenhagen",
@@ -25,154 +31,102 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
+      <SiteHeader />
 
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-        <span className="font-semibold tracking-tight text-slate-900">
-          {profile.name}
-        </span>
-        <LinkedInLink placement="header">LinkedIn ↗</LinkedInLink>
-      </header>
-
-      <main>
-        {/* Hero: who I am, in one look. */}
-        <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 pt-6 pb-16 sm:px-6 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-16 md:pt-12 md:pb-24">
-          <div>
-            <p className="text-sm font-medium tracking-wide text-slate-500 uppercase">
-              {profile.headline} · {profile.location}
-            </p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-slate-900 sm:text-5xl">
-              {profile.tagline}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-              {profile.intro}
-            </p>
-            <div className="mt-8">
-              <LinkedInLink placement="hero" variant="button">
-                Connect on LinkedIn ↗
-              </LinkedInLink>
-            </div>
-          </div>
-          <Image
-            src={profile.photo.src}
-            alt={profile.photo.alt}
-            width={profile.photo.width}
-            height={profile.photo.height}
-            priority
-            sizes="(min-width: 768px) 22rem, 70vw"
-            className="mx-auto w-2/3 max-w-xs md:w-full md:max-w-none"
-          />
+      <main className="mx-auto max-w-5xl px-4 sm:px-6">
+        {/* Christian's own words. */}
+        <section className="pt-12 md:pt-24">
+          <h1 className="text-ink font-serif text-6xl leading-none tracking-tight sm:text-8xl">
+            {profile.greeting}
+          </h1>
+          <p className="mt-10 max-w-2xl text-xl leading-relaxed text-pretty">
+            {profile.opening}
+          </p>
         </section>
 
-        {/* Selected work */}
-        <section aria-labelledby="work" className="bg-slate-50 py-16 md:py-24">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <h2
-              id="work"
-              className="text-2xl font-semibold tracking-tight text-slate-900"
+        {profile.sections.map((section) => (
+          <StorySection key={section.sketch} section={section} />
+        ))}
+
+        {/* The stories, once any are published. */}
+        {publishedExperiences.length > 0 && (
+          <div className="border-rule mt-20 border-y py-8 md:mt-28">
+            <Link
+              href="/experiences"
+              className="group text-ink decoration-rule hover:decoration-ink inline-flex items-baseline gap-3 font-serif text-3xl underline decoration-1 underline-offset-4 transition-colors sm:text-4xl"
             >
-              Selected work
-            </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {profile.work.map((work) => (
-                <WorkCard key={work.client + work.title} work={work} />
-              ))}
-            </div>
+              {profile.experiencesLink.label}
+              <ArrowIcon />
+            </Link>
+            <p className="text-muted mt-2">{profile.experiencesLink.teaser}</p>
           </div>
-        </section>
+        )}
 
-        {/* Experience */}
-        <section
-          aria-labelledby="experience"
-          className="mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-24"
-        >
-          <h2
-            id="experience"
-            className="text-2xl font-semibold tracking-tight text-slate-900"
-          >
-            Experience
-          </h2>
-          <ol className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-            {profile.experience.map((role) => (
-              <li
-                key={role.company + role.period}
-                className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6"
-              >
-                <span className="text-sm text-slate-500 tabular-nums">
-                  {role.period}
-                </span>
-                <div>
-                  <p className="font-medium text-slate-900">
-                    {role.title}, {role.company}
-                  </p>
-                  {role.summary && <p className="mt-1">{role.summary}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <h3 className="mt-12 text-sm font-medium tracking-wide text-slate-500 uppercase">
-            Education
-          </h3>
-          <ul className="mt-3 space-y-1">
-            {profile.education.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Closing call to action */}
-        <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 md:pb-28">
-          <div className="rounded-3xl bg-slate-900 px-6 py-12 text-center text-slate-300 sm:px-12">
-            <h2 className="text-2xl font-semibold tracking-tight text-balance text-white sm:text-3xl">
-              Working on something similar?
-            </h2>
-            <p className="mx-auto mt-3 max-w-md">
-              The best way to reach me is on LinkedIn. Send me a message and
-              tell me what you&apos;re building.
-            </p>
-            <div className="mt-8">
-              <LinkedInLink placement="closing" variant="inverted">
-                Message me on LinkedIn ↗
-              </LinkedInLink>
-            </div>
-          </div>
-        </section>
+        {/* The way out. */}
+        <div className="border-rule mt-16 border-t pt-10 md:mt-24 md:pt-14">
+          <p className="text-ink max-w-3xl font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl">
+            {profile.closing.before}{" "}
+            <LinkedInLink placement="home" variant="prose">
+              {profile.closing.link}
+            </LinkedInLink>{" "}
+            {profile.closing.after}
+          </p>
+        </div>
       </main>
 
-      <footer className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 border-t border-slate-200 px-4 py-8 text-sm text-slate-500 sm:px-6">
-        <span>
-          © {new Date().getFullYear()} {profile.name}
-        </span>
-        <span>{profile.location}</span>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
 
-function WorkCard({ work }: { work: Work }) {
+/** How many grid rows a sketch beside the text spans: one per paragraph. */
+const rowSpan: Record<number, string> = {
+  1: "lg:row-span-1",
+  2: "lg:row-span-2",
+  3: "lg:row-span-3",
+};
+
+/**
+ * One part of the text: a large line, the paragraphs and a sketch.
+ *
+ * On a wide screen a "beside" sketch sits in a column to the right of the
+ * paragraphs. On a narrow one it comes after the first paragraph. A "below"
+ * sketch always follows the text and is as wide as the text column.
+ */
+function StorySection({ section }: { section: Section }) {
+  const headingId = `section-${section.sketch}`;
+  const beside = section.sketchPlacement === "beside";
+  const sketchAfter = beside ? 0 : section.paragraphs.length - 1;
+
   return (
-    <article className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
-      <p className="text-sm text-slate-500">
-        {work.client} · {work.period}
-      </p>
-      <h3 className="mt-1 text-lg font-semibold text-slate-900">
-        {work.title}
-      </h3>
-      <p className="mt-1 text-sm font-medium text-slate-600">{work.role}</p>
-      <p className="mt-3 leading-relaxed">{work.summary}</p>
-      <ul
-        className="mt-auto flex flex-wrap gap-2 pt-5"
-        aria-label="Focus areas"
+    <section
+      aria-labelledby={headingId}
+      className="border-rule mt-16 grid grid-cols-1 gap-x-12 gap-y-6 border-t pt-10 md:mt-24 md:pt-14 lg:grid-cols-[minmax(0,1fr)_20rem]"
+    >
+      <h2
+        id={headingId}
+        className="text-ink mb-2 font-serif text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:col-span-2"
       >
-        {work.tags.map((tag) => (
-          <li
-            key={tag}
-            className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
-          >
-            {tag}
-          </li>
-        ))}
-      </ul>
-    </article>
+        {section.pull}
+      </h2>
+      {section.paragraphs.map((paragraph, i) => (
+        <Fragment key={paragraph}>
+          <p className="max-w-2xl text-xl leading-relaxed text-pretty lg:col-start-1">
+            {paragraph}
+          </p>
+          {i === sketchAfter && (
+            <figure
+              className={
+                beside
+                  ? `ring-rule my-2 max-w-sm self-start rounded-sm bg-white p-3 shadow-sm ring-1 lg:col-start-2 lg:row-start-2 lg:my-0 ${rowSpan[section.paragraphs.length]}`
+                  : "ring-rule mt-4 max-w-2xl rounded-sm bg-white p-2 shadow-sm ring-1 sm:p-6 lg:col-start-1"
+              }
+            >
+              <Sketch name={section.sketch} className="h-auto w-full" />
+            </figure>
+          )}
+        </Fragment>
+      ))}
+    </section>
   );
 }

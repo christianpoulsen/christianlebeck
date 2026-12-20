@@ -1,112 +1,94 @@
 /**
- * All content on christianlebeck.com lives in this file.
+ * Homepage content for christianlebeck.com. Stories for the Selected
+ * experiences page live in content/experiences.ts.
  *
  * To update the site, edit the values below and push to main. Vercel
  * redeploys automatically.
+ *
+ * The words here are Christian's own, edited lightly. Keep it that way: AI
+ * can help with structure and grammar, but not supply the substance.
+ * Titles, dates and contact live on LinkedIn.
  */
 
-export type Work = {
-  /** Client or product name. For anonymised work, describe the client instead, e.g. "Nordic media group". */
-  client: string;
-  title: string;
-  role: string;
-  period: string;
-  summary: string;
-  tags: string[];
-};
+import type { SketchName } from "@/components/sketches/data";
 
-export type Role = {
-  title: string;
-  company: string;
-  period: string;
-  summary?: string;
+export type Section = {
+  /** One of the section's own lines, set large above it. */
+  pull: string;
+  paragraphs: string[];
+  /** A sketch from components/sketches/data.ts. */
+  sketch: SketchName;
+  /** "beside": a small card next to the text. "below": larger, under the text. */
+  sketchPlacement: "beside" | "below";
 };
 
 export const profile = {
   name: "Christian Lebeck",
   fullName: "Christian Lebeck Poulsen",
   location: "Copenhagen, Denmark",
-  headline: "Tech product leader at Netlight",
-  tagline: "I help organisations move from ambiguity to direction.",
-  intro:
-    "I work where technology, product and business meet, often where ownership is unclear, pressure is high and dependencies are heavy. I set strategy, define outcomes and help teams deliver with confidence. I started as a software engineer, and today I lead platforms, programmes and product teams in large organisations and startups.",
+  /** Short role line for search results and structured data. */
+  headline: "Product and technology at Netlight",
+  greeting: "Hello, I’m Christian.",
+  /** The first paragraph, right under the greeting. */
+  opening:
+    "My work sits at the intersection of software and business, at Netlight in Copenhagen. My background is in software engineering, but my heart is in solving problems that mean something to us.",
+  /**
+   * The rest of the homepage text, split into sections. Each section opens
+   * with one of its own lines set large, and has a sketch.
+   */
+  sections: [
+    {
+      pull: "Why do people choose this over that?",
+      paragraphs: [
+        "Your world, like mine, has probably become more and more digital. Early in my career, that realisation made me want to master it – or at least understand, control and shape it.",
+        "The funny thing is that having an impact in the digital world depends heavily on understanding the human one. Why do people choose this over that? What would make them go from that to this? Behaviour. And understanding why we do what we do is a skill rooted deeply in the human world, the one we seek to influence through the digital one.",
+      ],
+      sketch: "choose",
+      sketchPlacement: "beside",
+    },
+    {
+      pull: "They untangle complex problems.",
+      paragraphs: [
+        "That’s why I love working with designers. Not just for their obsessive focus on users and our human quirks, but for how they think. They untangle complex problems, and they manage to utilise our own strengths as humans through visual elements and storytelling, making it easier for everyone involved to understand what it is we are looking at.",
+        "I’d love to be a designer myself. I might never get the touch for details, but that’s fine, as long as I can learn to think and show the world like one.",
+      ],
+      sketch: "untangle",
+      sketchPlacement: "beside",
+    },
+    {
+      pull: "What would have to be true?",
+      paragraphs: [
+        "I respect business people when they’re faced with a choice and its consequences. They have to make sure the solution is financially sustainable, so it can live for as long as it provides value. Because a product that helps people but can’t pay for itself will, at some point, stop helping those people.",
+        "Then there are those who not only understand the realities of the human world, but seek inspiration and create visions to move the edges of what the digital world can do for it. They confer with engineers and designers on what’s possible right now, and what would have to be true to make something new possible. Those are the ones I admire.",
+      ],
+      sketch: "fork",
+      sketchPlacement: "beside",
+    },
+    {
+      pull: "That’s when the magic happens.",
+      paragraphs: [
+        "When all three are in the room, magic happens. Part of me is each and every one of them. Each brings strengths to the table, and being a bit of all three helps me work with exactly these roles. It helps me empathise and understand the work, speak multiple languages and translate across functions. And, more often than not, it helps me shape a shared goal, set expectations for how each one’s strengths are used, and make sure boundaries and responsibilities are clear, so everyone knows who does what. That’s when the magic happens.",
+      ],
+      sketch: "room",
+      sketchPlacement: "below",
+    },
+  ] satisfies Section[] as Section[],
+  /** The last line on the page. The middle part is the link to LinkedIn. */
+  closing: {
+    before: "Monologue over.",
+    link: "Reach me on LinkedIn",
+    after: "if you want to turn it into a dialogue.",
+  },
+  /** Used for search results and link previews. */
+  description:
+    "Hello, I’m Christian. My work sits at the intersection of software and business, at Netlight in Copenhagen.",
   linkedInUrl: "https://www.linkedin.com/in/christian-lebeck/",
   siteUrl: "https://christianlebeck.com",
-  photo: {
-    src: "/images/christian.png",
-    alt: "Christian Lebeck smiling with arms crossed",
-    width: 1200,
-    height: 1843,
+
+  /** The homepage link to the Selected experiences page. */
+  experiencesLink: {
+    label: "A few things I’ve worked on",
+    teaser:
+      "Including a startup that had a product before it had a business model.",
   },
-
-  work: [
-    {
-      client: "JP/Politikens Hus",
-      title: "Multi-brand platform consolidation",
-      role: "Programme & Transformation Lead",
-      period: "2026",
-      summary:
-        "Turned an ambiguous platform consolidation and reorganisation at one of Denmark's largest media groups into a phased programme. Built its governance and operating model, and kept technology, product and leadership aligned across around 80 people.",
-      tags: [
-        "Programme management",
-        "Operating model",
-        "Executive communication",
-      ],
-    },
-    {
-      client: "JP/Politikens Hus",
-      title: "Event platform, from zero to adoption",
-      role: "Technical Product Manager",
-      period: "2025–2026",
-      summary:
-        "Took product leadership of a shared Kafka-based event platform amid unclear ownership. Scoped ruthlessly to an MVP and shifted the team to self-service onboarding. Within six months, seven teams used it in production, about half of the technical organisation.",
-      tags: ["Platform product", "Strategy", "Stakeholder alignment"],
-    },
-    {
-      client: "TV 2 Danmark",
-      title: "Security compliance for TV 2 Play",
-      role: "Project Lead",
-      period: "2024–2025",
-      summary:
-        "Led a high-stakes compliance initiative to align the customer-facing app with industry security standards. Brought engineering, infrastructure, vendors and the steering group behind one plan, through to a successful external audit.",
-      tags: ["Compliance", "Risk management", "Change management"],
-    },
-    {
-      client: "TV 2 Danmark",
-      title: "TV 2 Play signup and checkout",
-      role: "Product Engineer, Tech Lead & Interim PM",
-      period: "2022–2025",
-      summary:
-        "Built and led the flows Danes use to buy TV 2 Play. As interim Product Manager, turned a reactive team into a discovery-led one with OKRs and experiments. The team grew from two to five engineers and delivered two critical business initiatives.",
-      tags: ["Product discovery", "OKRs", "TypeScript", "Next.js", "AWS"],
-    },
-  ] satisfies Work[] as Work[],
-
-  experience: [
-    {
-      title: "Associate Manager & Senior Consultant",
-      company: "Netlight",
-      period: "2022–present",
-      summary:
-        "Tech and product management consulting. Assignments at JP/Politikens Hus and TV 2 Danmark, and startup mentor in Netlight's innovation programme.",
-    },
-    {
-      title: "Partner & Digital Product Engineer",
-      company: "Impactly",
-      period: "2020–2023",
-      summary:
-        "Led product development of a social impact measurement platform, from customer research to launch, early customers and funding.",
-    },
-    {
-      title: "Assistant Software Developer",
-      company: "Blackbird",
-      period: "2018–2020",
-    },
-  ] satisfies Role[] as Role[],
-
-  education: [
-    "M.Sc. Computer Science and Engineering, Technical University of Denmark (DTU)",
-    "B.Sc. Software Technology, DTU",
-    "Exchange studies in information technology, Tohoku University, Japan",
-  ],
 };
