@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { LinkedInLink } from "@/components/LinkedInLink";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { experiences } from "@/content/experiences";
+import { publishedExperiences } from "@/content/experiences";
 import { profile } from "@/content/profile";
 
 const description =
@@ -21,6 +22,9 @@ export const metadata: Metadata = {
 };
 
 export default function Experiences() {
+  // Hidden until at least one story is in Christian\'s own words.
+  if (publishedExperiences.length === 0) notFound();
+
   return (
     <>
       <SiteHeader />
@@ -38,7 +42,7 @@ export default function Experiences() {
         </div>
 
         <div className="mt-16 space-y-20 md:mt-24 md:space-y-28">
-          {experiences.map((story) => (
+          {publishedExperiences.map((story) => (
             <article
               key={story.slug}
               id={story.slug}

@@ -4,18 +4,23 @@ A small personal site. Its job: give someone who heard about Christian a feel
 for what it's like to work through a problem with him, then send them to
 LinkedIn for titles, dates and contact.
 
-- **Homepage:** a plain introduction, one question he is curious about with a
-  sketch, and links to the stories and LinkedIn.
-- **Selected experiences** (`/experiences`): short first-person stories.
+- **Homepage:** a plain introduction, one question he is curious about, and
+  a link to LinkedIn.
+- **Selected experiences** (`/experiences`): short first-person stories in
+  Christian's own words. Hidden (404, and no homepage link) until at least one
+  story in `content/experiences.ts` is marked `ready: true`.
+
+The words on the site should be Christian's own. AI can help with structure,
+code and light editing, but not supply the substance.
 
 ## Updating content
 
 Homepage text lives in [`content/profile.ts`](content/profile.ts) and the
-stories in [`content/experiences.ts`](content/experiences.ts). The sketch is
-`components/WorkshopSketch.tsx`. The link preview (`app/opengraph-image.tsx`)
+stories in [`content/experiences.ts`](content/experiences.ts). The link preview (`app/opengraph-image.tsx`)
 and the favicons are typographic and use the bundled Instrument Serif font in
 `assets/fonts/` (SIL Open Font License).
-Edit it and push to `main`; Vercel redeploys automatically.
+
+Edit the content and push to `main`; Vercel redeploys automatically.
 
 ## Development
 
