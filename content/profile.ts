@@ -24,11 +24,17 @@ export type Section = {
 
 export const profile = {
   name: "Christian Lebeck",
+  /** Set in type. The surname follows it in handwriting. */
+  firstName: "Christian",
   fullName: "Christian Lebeck Poulsen",
   location: "Copenhagen, Denmark",
   /** Short role line for search results and structured data. */
   headline: "Product and technology at Netlight",
-  greeting: "Hello, I’m Christian.",
+  /**
+   * The homepage's heading. The surname and a full stop follow it in
+   * handwriting: "Hello, I’m Christian Lebeck."
+   */
+  greeting: "Hello, I’m Christian",
   /** The first paragraph, right under the greeting. */
   opening:
     "My work sits at the intersection of software and business, at Netlight in Copenhagen. My background is in software engineering, but my heart is in solving problems that mean something to us.",

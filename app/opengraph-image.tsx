@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
       <div style={{ fontSize: 44 }}>{profile.name}</div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 132, lineHeight: 1, letterSpacing: -2 }}>
-          {profile.greeting}
+          {`${profile.greeting}.`}
         </div>
         <div style={{ fontSize: 40, color: "#6b6760", marginTop: 28 }}>
           {`${profile.headline} · Copenhagen`}

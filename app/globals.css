@@ -17,6 +17,44 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * The pen that writes "Lebeck" on the homepage. Each stroke is a dashed line
+ * whose single dash slides into view along the pen's route. Once a letter is
+ * written, .pen-done shows all of it. Without the animations, and for
+ * visitors who prefer reduced motion, the name is simply there. See
+ * components/HandwrittenLebeck.tsx.
+ */
+.pen-stroke {
+  animation: pen-write var(--pen-time) cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    var(--pen-start) both;
+}
+
+.pen-done {
+  animation: pen-done 1ms step-end var(--pen-start) both;
+}
+
+@keyframes pen-write {
+  from {
+    stroke-dashoffset: var(--pen-hidden);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pen-done {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-stroke,
+  .pen-done {
+    animation: none;
+  }
+}
+
 /* One visible focus style for every link and control. */
 :focus-visible {
   outline: 2px solid var(--color-ink);

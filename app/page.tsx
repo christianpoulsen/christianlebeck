@@ -1,6 +1,8 @@
 import { Fragment } from "react";
 import Link from "next/link";
+import { HandwrittenLebeck } from "@/components/HandwrittenLebeck";
 import { LinkedInLink } from "@/components/LinkedInLink";
+import { PlayWhenVisible } from "@/components/PlayWhenVisible";
 import { ArrowIcon, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Sketch } from "@/components/Sketch";
 import { publishedExperiences } from "@/content/experiences";
@@ -37,7 +39,10 @@ export default function Home() {
         {/* Christian's own words. */}
         <section className="pt-12 md:pt-24">
           <h1 className="text-ink font-serif text-6xl leading-none tracking-tight sm:text-8xl">
-            {profile.greeting}
+            {profile.greeting}{" "}
+            <PlayWhenVisible>
+              <HandwrittenLebeck written fullStop />
+            </PlayWhenVisible>
           </h1>
           <p className="mt-10 max-w-2xl text-xl leading-relaxed text-pretty">
             {profile.opening}

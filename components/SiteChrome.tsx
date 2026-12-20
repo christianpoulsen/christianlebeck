@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HandwrittenLebeck } from "@/components/HandwrittenLebeck";
 import { LinkedInLink } from "@/components/LinkedInLink";
 import { profile } from "@/content/profile";
 
@@ -6,7 +7,7 @@ export function SiteHeader() {
   return (
     <header className="mx-auto flex max-w-5xl items-baseline justify-between gap-4 px-4 py-6 sm:px-6">
       <Link href="/" className="text-ink font-serif text-2xl">
-        {profile.name}
+        {profile.firstName} <HandwrittenLebeck />
       </Link>
       <LinkedInLink placement="header" className="text-sm">
         LinkedIn
