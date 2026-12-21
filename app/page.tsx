@@ -94,14 +94,11 @@ const rowSpan: Record<number, string> = {
 /**
  * One part of the text: a large line, the paragraphs and a sketch.
  *
- * On a wide screen a "beside" sketch sits in a column to the right of the
- * paragraphs. On a narrow one it comes after the first paragraph. A "below"
- * sketch always follows the text and is as wide as the text column.
+ * On a wide screen the sketch sits in a column to the right of the
+ * paragraphs. On a narrow one it comes after the first paragraph.
  */
 function StorySection({ section }: { section: Section }) {
   const headingId = `section-${section.sketch}`;
-  const beside = section.sketchPlacement === "beside";
-  const sketchAfter = beside ? 0 : section.paragraphs.length - 1;
 
   return (
     <section
@@ -119,13 +116,9 @@ function StorySection({ section }: { section: Section }) {
           <p className="max-w-2xl text-xl leading-relaxed text-pretty lg:col-start-1">
             {paragraph}
           </p>
-          {i === sketchAfter && (
+          {i === 0 && (
             <figure
-              className={
-                beside
-                  ? `ring-rule my-2 max-w-sm self-start rounded-sm bg-white p-3 shadow-sm ring-1 lg:col-start-2 lg:row-start-2 lg:my-0 ${rowSpan[section.paragraphs.length]}`
-                  : "ring-rule mt-4 max-w-2xl rounded-sm bg-white p-2 shadow-sm ring-1 sm:p-6 lg:col-start-1"
-              }
+              className={`ring-rule my-2 max-w-sm self-start rounded-sm bg-white p-3 shadow-sm ring-1 lg:col-start-2 lg:row-start-2 lg:my-0 ${rowSpan[section.paragraphs.length]}`}
             >
               <Sketch name={section.sketch} className="h-auto w-full" />
             </figure>

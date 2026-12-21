@@ -16,10 +16,8 @@ export type Section = {
   /** One of the section's own lines, set large above it. */
   pull: string;
   paragraphs: string[];
-  /** A sketch from components/sketches/data.ts. */
+  /** A sketch from components/sketches/data.ts, in a card beside the text. */
   sketch: SketchName;
-  /** "beside": a small card next to the text. "below": larger, under the text. */
-  sketchPlacement: "beside" | "below";
 };
 
 export const profile = {
@@ -50,7 +48,6 @@ export const profile = {
         "The funny thing is that having an impact in the digital world depends heavily on understanding the human one. Why do people choose this over that? What would make them go from that to this? Behaviour. And understanding why we do what we do is a skill rooted deeply in the human world, the one we seek to influence through the digital one.",
       ],
       sketch: "choose",
-      sketchPlacement: "beside",
     },
     {
       pull: "They untangle complex problems.",
@@ -59,7 +56,6 @@ export const profile = {
         "I’d love to be a designer myself. I might never get the touch for details, but that’s fine, as long as I can learn to think and show the world like one.",
       ],
       sketch: "untangle",
-      sketchPlacement: "beside",
     },
     {
       pull: "What would have to be true?",
@@ -68,7 +64,6 @@ export const profile = {
         "Then there are those who not only understand the realities of the human world, but seek inspiration and create visions to move the edges of what the digital world can do for it. They confer with engineers and designers on what’s possible right now, and what would have to be true to make something new possible. Those are the ones I admire.",
       ],
       sketch: "fork",
-      sketchPlacement: "beside",
     },
     {
       pull: "That’s when the magic happens.",
@@ -76,7 +71,6 @@ export const profile = {
         "When all three are in the room, magic happens. Part of me is each and every one of them. Each brings strengths to the table, and being a bit of all three helps me work with exactly these roles. It helps me empathise and understand the work, speak multiple languages and translate across functions. And, more often than not, it helps me shape a shared goal, set expectations for how each one’s strengths are used, and make sure boundaries and responsibilities are clear, so everyone knows who does what. That’s when the magic happens.",
       ],
       sketch: "room",
-      sketchPlacement: "below",
     },
   ] satisfies Section[] as Section[],
   /** The last line on the page. The middle part is the link to LinkedIn. */

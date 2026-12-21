@@ -320,11 +320,11 @@ function fork() {
 function room() {
   begin(401);
   const roles = [
-    note(34, 36, 60, -6),
-    note(100, 130, 60, 4),
-    note(30, 224, 60, 5),
+    note(12, 16, 48, -6),
+    note(22, 96, 48, 4),
+    note(10, 176, 48, 5),
   ];
-  const box = { x: 258, y: 88, w: 156, h: 150 };
+  const box = { x: 116, y: 62, w: 92, h: 116 };
   push(
     gen.rectangle(
       box.x,
@@ -334,21 +334,21 @@ function room() {
       opts({ strokeWidth: 2.6, roughness: 1.4 }),
     ),
   );
-  const targets = [124, 163, 202];
+  const targets = [96, 120, 144];
   roles.forEach((role, i) => {
-    const from = [role.right[0] + 8, role.right[1]];
-    arrow(from, [box.x - 6, targets[i]], [-12, 0, 12][i]);
+    const from = [role.right[0] + 6, role.right[1]];
+    arrow(from, [box.x - 5, targets[i]], [-8, 0, 8][i]);
   });
   // What happens when all three are in the room.
-  spark(336, 166, 38);
-  spark(384, 120, 13, 1.3);
-  spark(292, 212, 10, 1.3);
+  spark(162, 124, 26);
+  spark(190, 86, 9, 1.3);
+  spark(136, 156, 7, 1.3);
   // One thing leaves.
-  arrow([box.x + box.w + 8, box.y + box.h / 2], [520, 163], -6, 2.2);
-  note(532, 128, 70, -3);
+  arrow([box.x + box.w + 7, box.y + box.h / 2], [250, 118], -4, 2.2);
+  note(256, 92, 54, -3);
   return finish(
-    640,
     320,
+    240,
     "Three sticky notes with arrows leading into a box. Inside the box are sparks. One arrow leads out to a single sticky note.",
   );
 }
